@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise For Pallavi 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff6ec4,#7873f5);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+
+h1{
+    font-size:55px;
+}
+
+#message{
+    font-size:28px;
+    max-width:800px;
+    margin:20px;
+    min-height:120px;
+}
+
+.cake{
+    font-size:120px;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:30px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cake">🎂</div>
+
+<h1>Happy Birthday Pallavi 💖</h1>
+
+<div id="message"></div>
+
+
+<script>
+const text =
+"Dear Pallavi, 💖 Happy Birthday! Wishing you endless happiness, success, beautiful memories and lots of smiles. May all your dreams come true and may your day be filled with love, joy and laughter. ✨🎂";
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
+}
+typeWriter();
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+// Hearts
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(h);
+}
+
+// Fireworks
+setInterval(() => {
+    let firework = document.createElement("div");
+    firework.innerHTML = "🎆";
+    firework.style.position = "absolute";
+    firework.style.left = Math.random() * 100 + "vw";
+    firework.style.top = Math.random() * 80 + "vh";
+    firework.style.fontSize = (30 + Math.random() * 40) + "px";
+
+    document.body.appendChild(firework);
+
+    setTimeout(() => {
+        firework.remove();
+    }, 1000);
+
+}, 500);
+</script>
+
+<!-- Music -->
+<button onclick="playMusic()">🎵 Play Music</button>
+
+<audio id="music" loop>
+   <source src="music.mp3" type="audio/mpeg">
+<audio id="music" controls loop></audio>
+
+<script>
+function playMusic() {
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
